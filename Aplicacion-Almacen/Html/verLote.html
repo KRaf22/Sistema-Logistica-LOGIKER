@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inicio</title>
+  <link rel="stylesheet" href="/Css/VerLote.css">
+  <script src="/JavaScript/cerrarSesion.js"></script>
+  <script src="/JavaScript/lotes.js"></script>
+</head>
+
+<body>
+  <div id="mySidenav" class="sidenav">
+    <img src="/Imagenes/LogoDelSistema.png" width="120" alt="LogoDelSistema">
+    <a href="javascript:void(0)" class="closebtn" onclick="closeNav()">&times;</a>
+    <a href="/Html/Perfil.html">Perfil</a>
+    <a href="/Html/homepageAlmacen.html">Ver Paquetes</a>
+    <a href="/Html/ingresarPaquete.html">Ingresar Paquetes</a>
+    <a href="/Html/verLote.html">Ver Lote</a>
+    <a href="/Html/asignarLote.html">Asignar Lote</a>
+    <a href="/Html/llegadaSalida.html">Llegada y salida de camiones</a>
+    <a class="cerrarseison" href="#" id="logOut">Cerrar Sesion</a>
+
+    <div class="idioma-container">
+      <span class="idioma-label">Español</span>
+      <label class="switch">
+          <input type="checkbox" id="idiomaCheckbox">
+          <span class="slider round"></span>
+      </label>
+      <span class="idioma-label">Inglés</span>
+  </div>
+</div>
+<span style="font-size:30px;cursor:pointer" onclick="openNav()">&#9776;</span>
+
+<script>
+    function openNav() {
+        document.getElementById("mySidenav").style.width = "250px";
+    }
+
+    function closeNav() {
+        document.getElementById("mySidenav").style.width = "0";
+    }
+    
+    const checkbox = document.getElementById('idiomaCheckbox');
+
+        checkbox.addEventListener('change', function () {
+            if (checkbox.checked) {
+                localStorage.setItem('idioma', 'ingles');
+                window.location.href = '/HTML EN/verLote.html';
+            } else {
+                localStorage.setItem('idioma', 'espanol');
+                window.location.href = '/HTML/verLote.html';
+            }
+        });
+
+        const idiomaSeleccionado = localStorage.getItem('idioma');
+
+        if (idiomaSeleccionado === 'ingles') {
+            checkbox.checked = true;
+        } else {
+            checkbox.checked = false;
+        }
+</script>
+
+  <h2>Listado de Lotes</h2>
+
+  <div class="container" id="container">
+    <div class="insertar">
+      <a href="/Html/asignarLote.html"><button>Ingresar Lote</button></a>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>IDLote</th>
+          <th>Vehiculo</th>
+          <th>Fecha Transporte</th>
+          <th>Peso Lote</th>
+          <th>Productos</th>
+        </tr>
+      </thead>
+      <tbody id="lotes"></tbody>
+    </table>
+  </div>
+
+  <script src="/node_modules/sweetalert2/dist/sweetalert2.all.min.js"></script>
+
+</body>
+
+</html>

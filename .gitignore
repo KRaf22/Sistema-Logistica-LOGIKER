@@ -1,0 +1,33 @@
+# Dependencias
+**/vendor/
+**/node_modules/
+
+# Entorno y claves locales
+**/.env
+**/.env.backup
+**/.phpunit.result.cache
+**/Homestead.json
+**/Homestead.yaml
+API-Autentificacion/storage/oauth-private.key
+API-Autentificacion/storage/oauth-public.key
+
+# Archivos temporales y logs de Laravel
+**/storage/*.key
+**/storage/logs/*.log
+**/storage/framework/cache/data/*
+**/storage/framework/sessions/*
+**/storage/framework/views/*.php
+**/bootstrap/cache/*.php
+!**/bootstrap/cache/.gitignore
+
+# Editor / Sistema operativo
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Carpetas antiguas / no necesarias para ejecutar el sistema
+BD-Tracker/
+Login/
+Aplicacion-Seguimiento/
